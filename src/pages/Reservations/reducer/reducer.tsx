@@ -32,6 +32,13 @@ const reducer = (state = reservationsInitial, action: { payload: any; type: any 
                 }
             }
 
+        case reservationsActions.LOADED_RESERVATIONS_LISTS:
+            return {
+                ...state,
+                reservations: payload.data,
+                loading: false,
+            }
+
         default:
             return state
     }

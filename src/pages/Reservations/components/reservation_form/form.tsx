@@ -54,6 +54,8 @@ const ReservationForm: React.FC<ReservationFormProps> = ({ state, dispatch, hand
     //     });
     // };
 
+
+
     const handleDateChange = (update: [Date | null, Date | null]) => {
         const [start, end] = update;
 
@@ -119,6 +121,18 @@ const ReservationForm: React.FC<ReservationFormProps> = ({ state, dispatch, hand
             ripple.remove();
         }, 600);
     };
+
+    // const getExcludedDates = (): Date[] => {
+    //     const excluded: Date[] = [];
+    //     state.form.occupied_dates.forEach(({ start, end }) => {
+    //         let currentDate = new Date(start);
+    //         while (currentDate <= end) {
+    //             excluded.push(new Date(currentDate));
+    //             currentDate.setDate(currentDate.getDate() + 1);
+    //         }
+    //     });
+    //     return excluded;
+    // };
 
     return (
         <>
@@ -202,6 +216,7 @@ const ReservationForm: React.FC<ReservationFormProps> = ({ state, dispatch, hand
                             popperPlacement="bottom"
                             minDate={new Date()}
                             dateFormat="dd/MM/yyyy"
+                            // excludeDates={getExcludedDates()}
                             className="date-picker-input"
                         />
 

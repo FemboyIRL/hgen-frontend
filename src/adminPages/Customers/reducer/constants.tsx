@@ -7,7 +7,7 @@ const initialState = {
     customers: [] as Customer[],
     searchTerm: '',
     formData: {
-        fullName: '',
+        name: '',
         email: '',
         phone: '',
         address: ''

@@ -1,0 +1,55 @@
+######################### HOME PAGE ##################################
+
+- Modal habitacion se ve extraño
+- Falta modificar el backend para que se adapte al nuevo modal
+
+####################### RESERVATION MODAL ################################
+
+- Modal billetera falta que se mande un correo con los datos de la reservacion en caso de seleccionar billetera
+- Modal Tarjeta falta que se ejecute toda la lógica de stripe con los datos de la tarjeta y el manejo de errores consecuente
+
+######################## RESERVATION PAGE ##################################
+
+- Diseño no me termina de convencer
+- Parece que no funciona el dropdown de habitaciones pero el mapeo si se está haciendo bien en la parte derecha entonces idk
+
+---------------------------- ADMIN PAGES -----------------------------------------
+
+############################ INICIO ##############################################
+
+- Los datos de todo son fake
+- Ver todos los check ins no hace nada.
+- Ver todos lso check outs no hace nada.
+- Distribución por tipo ver detalle no hace nada
+- Actividad reciente ver todas no hace nada, maybe lo quitamos porque ya no hay cocina
+- Del ultimo falta quitar menu, pedidos.
+
+########################### CLIENTES #############################################
+
+- Error desconocido en searchbar
+- Editar no funciona
+- Borrar no funciona
+- Crear si crea pero no manda phone ni address
+
+########################## ROOMS ################################################
+
+- Al crear si crea pero falta cambiar rooms para que se adapte a la nueva estructura del modal
+- Eliminar no funciona
+- Editar falta cambiar estructura de rooms
+
+############################ RESERVATIONS ########################################
+
+- Falta agregar modo calendario
+- Falta hacer que el backend envie online e invitado para employe y customer null
+- Falta mejorar diseño (quitar id)
+- No sirve el modal de editar no envia el edit, no sirve el boton de nuevo client y no se ponen bien las fechas de check in y checkout
+- Filtros no funcionan
+
+############################ EMPLOYEES ##########################################
+
+- Agregar empleado modal el form se comporta raro en email
+- no funciona el eliminar
+
+############################ OFFERS ##############################################
+
+- No se guardan bien al editar las fotos

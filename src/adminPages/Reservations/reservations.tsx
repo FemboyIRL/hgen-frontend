@@ -15,28 +15,70 @@ import {
     FaMoneyBillWave,
 } from 'react-icons/fa';
 import './Reservations.css';
-import { Reservation } from '../../types/reservation';
-import { dummyCustomers, dummyEmployees, dummyReservations, dummyRooms } from '../../pages/HomePage/dummy_data';
 import initialState from './reducer/constants';
-import { reducer, ReservationsActions } from './reducer/reducer';
+import { reducer, reservationsActions } from './reducer/reducer';
 import ReservationModal from './modals/reservation_modal/reservation_modal';
 import DeleteReservationModal from './modals/delete_modal/delete_modal';
 import ViewReservationModal from './modals/details_modal/details_modal';
+import ApiConsumer from '../../services/api_consumer';
+import { Reservation } from '../../types/reservation';
 
-const Reservations: React.FC = () => {
+const Reservations = new ApiConsumer({ url: "reservations" })
+const Rooms = new ApiConsumer({ url: "rooms" })
+
+const ReservationsAdminPage: React.FC = () => {
     const [activeTab, setActiveTab] = useState('todas');
 
     const [state, dispatch] = useReducer(reducer, initialState)
 
     useEffect(() => {
-        dispatch({
-            type: ReservationsActions.LOADED_RESERVATION_LIST,
-            payload: dummyReservations
-        })
-        changeValue('customers', dummyCustomers)
-        changeValue('employees', dummyEmployees)
-        changeValue('rooms', dummyRooms)
-    }, [])
+        getAllRooms()
+        getAllReservations()
+    }, [state.loading])
+
+    const getAllReservations = async () => {
+        try {
+            const { status, data } = await Reservations.getAll()
+
+            if (status) {
+                dispatch({
+                    type: reservationsActions.LOADED_RESERVATION_LIST,
+                    payload: data.data,
+                })
+            }
+        } catch (e) {
+            console.log(e)
+
+        }
+    }
+
+    const getAllRooms = async () => {
+        try {
+            const { status, data } = await Rooms.getAll()
+            if (status) {
+                const parsedData = data.data.map((room: any) => {
+                    try {
+                        return {
+                            ...room,
+                            images: JSON.parse(room.images),
+                        };
+                    } catch (error) {
+                        console.error("Error al parsear las imágenes:", error);
+                        return {
+                            ...room,
+                            images: [],
+                        };
+                    }
+                });
+                dispatch({
+                    type: reservationsActions.LOADED_ROOMS_LIST,
+                    payload: parsedData
+                })
+            }
+        } catch (e) {
+            console.log(e)
+        }
+    }
 
     const getStatusBadge = (status: string) => {
         const statuses: any = {
@@ -85,7 +127,7 @@ const Reservations: React.FC = () => {
     };
 
     const filteredReservations = state.reservations.filter((res: Reservation) => {
-        const matchesSearch = res.customer!.fullName.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+        const matchesSearch = res.customer!.name.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             res.customer.email.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             res.customer.phone.includes(state.searchTerm) ||
             res.room.room_number.includes(state.searchTerm);
@@ -96,7 +138,7 @@ const Reservations: React.FC = () => {
 
     const changeValue = (prop: string, data: any) => {
         dispatch({
-            type: ReservationsActions.CHANGE_VALUE,
+            type: reservationsActions.CHANGE_VALUE,
             payload: {
                 prop,
                 data
@@ -264,7 +306,7 @@ const Reservations: React.FC = () => {
                                     <td className="res-id">{res.id}</td>
                                     <td>
                                         <div className="customer-info">
-                                            <strong>{res.customer.fullName}</strong>
+                                            <strong>{res.customer.name}</strong>
                                             <small>{res.customer.email}</small>
                                         </div>
                                     </td>
@@ -311,4 +353,4 @@ const Reservations: React.FC = () => {
     );
 };
 
-export default Reservations;
+export default ReservationsAdminPage;

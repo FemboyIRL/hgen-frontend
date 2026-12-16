@@ -78,10 +78,10 @@ const CreateClientModal: React.FC<CreateCustomerModalProps> = ({ stateReducer, d
     }
 
     const handleSave = async () => {
-        const { fullName, email, address, phone } = stateReducer.formData
+        const { name, email, address, phone } = stateReducer.formData
 
         const body = {
-            fullName,
+            name,
             email,
             address,
             phone
@@ -113,8 +113,8 @@ const CreateClientModal: React.FC<CreateCustomerModalProps> = ({ stateReducer, d
                                 type="text"
                                 className="textInput"
                                 placeholder="Ingresa el nombre del cliente(completo)"
-                                value={stateReducer.formData.fullName}
-                                name="fullName"
+                                value={stateReducer.formData.name}
+                                name="name"
                                 onChange={handleOnChangeInput}
                             />
                         </div>

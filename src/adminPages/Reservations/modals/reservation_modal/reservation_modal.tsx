@@ -93,10 +93,10 @@ const ReservationModal = ({
                                 type="text"
                                 className="textInput"
                                 placeholder="Busca un cliente..."
-                                value={state.formData.customer.fullName}
+                                value={state.formData.customer.name}
                                 onChange={(e) => {
                                     const selectedCustomer = state.customers.find(
-                                        c => c.fullName === e.target.value || c.user_id === e.target.value
+                                        c => c.name === e.target.value || c.user_id === e.target.value
                                     );
                                     if (selectedCustomer) {
                                         handleOnChangeInput({
@@ -104,7 +104,7 @@ const ReservationModal = ({
                                                 name: 'customer',
                                                 value: {
                                                     customer_id: selectedCustomer.user_id,
-                                                    customer_name: selectedCustomer.fullName,
+                                                    customer_name: selectedCustomer.name,
                                                     customer_email: selectedCustomer.email,
                                                     customer_phone: selectedCustomer.phone || '',
                                                 }
@@ -113,7 +113,7 @@ const ReservationModal = ({
                                     } else {
                                         handleOnChangeInput({
                                             target: {
-                                                name: 'customer.fullName',
+                                                name: 'customer.name',
                                                 value: e.target.value
                                             }
                                         });
@@ -123,8 +123,8 @@ const ReservationModal = ({
                             />
                             <datalist id="customers-list">
                                 {state.customers.map((customer) => (
-                                    <option key={customer.user_id} value={customer.fullName}>
-                                        {customer.fullName} - {customer.email} - {customer.phone}
+                                    <option key={customer.user_id} value={customer.name}>
+                                        {customer.name} - {customer.email} - {customer.phone}
                                     </option>
                                 ))}
                             </datalist>
@@ -154,7 +154,7 @@ const ReservationModal = ({
                                 <option value="">Selecciona un empleado</option>
                                 {state.employees.map((employee) => (
                                     <option key={employee.user_id} value={employee.user_id}>
-                                        {employee.fullName}
+                                        {employee.name}
                                     </option>
                                 ))}
                             </FormControl>

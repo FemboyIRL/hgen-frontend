@@ -1,7 +1,7 @@
 const initialState = {
     formData: {
         email: '',
-        fullName: '',
+        name: '',
         password: '',
         phone: '',
         address: '',

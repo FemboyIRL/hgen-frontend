@@ -8,48 +8,45 @@ import { Button, Col, Row } from "react-bootstrap"
 import LoadingSpinnerContainer from "../../components/LoadingSpinner/loading-spinner"
 import CreateOfferModal from "./modals/offerModal/offerModal"
 import DeleteOfferModal from "./modals/deleteModal/deleteOffer"
-import { dummyOffers } from "../../pages/HomePage/dummy_data"
+import ApiConsumer from "../../services/api_consumer"
 
-// const Offers = new ApiConsumer({ url: 'offers/' })
+const Offers = new ApiConsumer({ url: 'offers/' })
 
 const OffersPage = () => {
     const [state, dispatch] = useReducer(reducer, initialState)
 
     useEffect(() => {
-        // getOffers()
-        dispatch({
-            type: offerActions.LOADED_OFFER_LIST,
-            payload: dummyOffers
-        })
+        getOffers()
+
     }, [state.loading])
 
-    // const getOffers = async () => {
-    //     try {
-    //         const { status, data } = await Offers.getAll()
-    //         if (status) {
-    //             const parsedData = data.data.map((offer: any) => {
-    //                 try {
-    //                     return {
-    //                         ...offer,
-    //                         images: JSON.parse(offer.images),
-    //                     };
-    //                 } catch (error) {
-    //                     console.error("Error al parsear las imágenes:", error);
-    //                     return {
-    //                         ...offer,
-    //                         images: [],
-    //                     };
-    //                 }
-    //             });
-    //             dispatch({
-    //                 type: offerActions.LOADED_OFFER_LIST,
-    //                 payload: parsedData
-    //             })
-    //         }
-    //     } catch (e) {
-    //         console.log(e)
-    //     }
-    // }
+    const getOffers = async () => {
+        try {
+            const { status, data } = await Offers.getAll()
+            if (status) {
+                const parsedData = data.data.map((offer: any) => {
+                    try {
+                        return {
+                            ...offer,
+                            images: JSON.parse(offer.images),
+                        };
+                    } catch (error) {
+                        console.error("Error al parsear las imágenes:", error);
+                        return {
+                            ...offer,
+                            images: [],
+                        };
+                    }
+                });
+                dispatch({
+                    type: offerActions.LOADED_OFFER_LIST,
+                    payload: parsedData
+                })
+            }
+        } catch (e) {
+            console.log(e)
+        }
+    }
 
     const changeValue = (prop: string, data: any) => {
         dispatch({

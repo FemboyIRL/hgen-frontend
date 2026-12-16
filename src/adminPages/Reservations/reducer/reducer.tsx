@@ -1,23 +1,29 @@
-import ReservationsActions from "./actions";
+import reservationsActions from "./actions";
 import initialState from "./constants";
 
 const reducer = (state = initialState, action: { payload: any; type: any }) => {
     const { type, payload } = action;
     switch (type) {
-        case ReservationsActions.LOADED_RESERVATION_LIST:
+        case reservationsActions.LOADED_RESERVATION_LIST:
             return {
                 ...state,
                 loading: false,
                 reservations: payload
             };
 
-        case ReservationsActions.CHANGE_VALUE:
+        case reservationsActions.LOADED_ROOMS_LIST:
+            return {
+                ...state,
+                rooms: payload
+            }
+
+        case reservationsActions.CHANGE_VALUE:
             return {
                 ...state,
                 [payload.prop]: payload.data
             };
 
-        case ReservationsActions.CHANGE_VALUE_FORM:
+        case reservationsActions.CHANGE_VALUE_FORM:
             return {
                 ...state,
                 formData: {
@@ -26,20 +32,20 @@ const reducer = (state = initialState, action: { payload: any; type: any }) => {
                 }
             };
 
-        case ReservationsActions.RESET_FORM:
+        case reservationsActions.RESET_FORM:
             return {
                 ...state,
                 formData: initialState.formData,
                 currentReservation: null
             };
 
-        case ReservationsActions.RELOAD_LIST:
+        case reservationsActions.RELOAD_LIST:
             return {
                 ...state,
                 loading: !state.loading
             }
 
-        case ReservationsActions.CHANGE_ALL_VALUE_FORM:
+        case reservationsActions.CHANGE_ALL_VALUE_FORM:
             return {
                 ...state,
                 formData: payload
@@ -50,4 +56,4 @@ const reducer = (state = initialState, action: { payload: any; type: any }) => {
     }
 }
 
-export { reducer, initialState, ReservationsActions }
+export { reducer, initialState, reservationsActions }

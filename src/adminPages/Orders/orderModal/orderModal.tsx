@@ -36,7 +36,7 @@ const CreateOrderModal: React.FC<CreateOrderModalProps> = ({ stateReducer, dispa
         const customerList = stateReducer.customers;
 
         const filteredList = customerList.filter((customer: Customer) =>
-            customer.fullName.toLowerCase().includes(stateReducer.searchCustomer.toLowerCase()) ||
+            customer.name.toLowerCase().includes(stateReducer.searchCustomer.toLowerCase()) ||
             customer.email.toLowerCase().includes(stateReducer.searchCustomer.toLowerCase()) ||
             customer.phone.includes(stateReducer.searchCustomer)
         );
@@ -80,7 +80,7 @@ const CreateOrderModal: React.FC<CreateOrderModalProps> = ({ stateReducer, dispa
         return {
             customer: order.user_id ? {
                 user_id: order.user_id,
-                fullName: order.user_name,
+                name: order.user_name,
                 email: order.user_email,
                 phone: order.user_phone || ''
             } : null,

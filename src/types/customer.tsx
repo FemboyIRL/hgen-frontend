@@ -3,5 +3,5 @@ export type Customer = {
     phone: string;
     address: string;
     email: string;
-    fullName: string;
+    name: string;
 }

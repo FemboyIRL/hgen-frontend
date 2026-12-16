@@ -62,7 +62,7 @@ const CreateEmployeeModal: React.FC<CreateEmployeeModalProps> = ({ stateReducer,
             return;
         }
 
-        if (name === 'fullName' && value.length > 100) {
+        if (name === 'name' && value.length > 100) {
             toast.error('El nombre no puede tener más de 100 caracteres');
             return;
         }
@@ -92,10 +92,10 @@ const CreateEmployeeModal: React.FC<CreateEmployeeModalProps> = ({ stateReducer,
     }
 
     const handleSave = async () => {
-        const { fullName, email, position, hire_date } = stateReducer.formData
+        const { name, email, position, hire_date } = stateReducer.formData
 
         const body = {
-            fullName,
+            name,
             email,
             position,
             hire_date: hire_date instanceof Date ? hire_date.toISOString() : hire_date
@@ -136,8 +136,8 @@ const CreateEmployeeModal: React.FC<CreateEmployeeModalProps> = ({ stateReducer,
                                 type="text"
                                 className="textInput"
                                 placeholder="Ingresa el nombre completo del empleado"
-                                value={stateReducer.formData.fullName}
-                                name="fullName"
+                                value={stateReducer.formData.name}
+                                name="name"
                                 onChange={handleOnChangeInput}
                                 required
                             />

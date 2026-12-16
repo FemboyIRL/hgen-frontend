@@ -25,7 +25,7 @@ export const NavBarAdmin = () => {
                         <List className="icon" />
                     </Button>
                     <Navbar.Brand className="logo">
-                        <img src="/assets/images/logo.jpeg" alt=""></img>
+                        <img src="/assets/images/logo.png" alt=""></img>
                     </Navbar.Brand>
                     <Nav>
                         <Nav.Link className="texto">Contacto</Nav.Link>

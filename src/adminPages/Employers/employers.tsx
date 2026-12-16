@@ -8,11 +8,11 @@ import { reducer, initialState, EmployeeActions } from "./reducer/reducer"
 // import ApiConsumer from "../../services/api_consumer";
 import { Employee } from "../../types/employee";
 import { FaSearch, FaUserTie } from "react-icons/fa";
-import { dummyEmployees } from "../../pages/HomePage/dummy_data";
 import DeleteEmployeeModal from "./modals/deleteEmployeeModal/deleteModal";
 import CreateEmployeeModal from "./modals/createEmployeeModal/userModal";
+import ApiConsumer from "../../services/api_consumer";
 
-// const Employers = new ApiConsumer({ url: "clients" })
+const Employees = new ApiConsumer({ url: "employees" })
 
 const EmployeesPage = () => {
 
@@ -22,7 +22,7 @@ const EmployeesPage = () => {
         const employeeList = state.employees;
 
         const filteredList = employeeList.filter((employee: Employee) =>
-            employee.fullName.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+            employee.name.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             employee.email.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             employee.position.includes(state.searchTerm)
         );
@@ -31,28 +31,25 @@ const EmployeesPage = () => {
     };
 
     useEffect(() => {
-        // getEmployers();
-        dispatch({
-            type: EmployeeActions.LOADED_EMPLOYEES_LIST,
-            payload: dummyEmployees
-        })
+        getEmployees();
+
     }, [state.loading]);
 
-    // const getEmployees = async () => {
-    //     try {
-    //         const { status, data } = await Employers.getAll(
-    //             state.searchTerm ? `?search=${state.searchTerm}` : ''
-    //         );
-    //         if (status) {
-    //             dispatch({
-    //                 type: EmployeeActions.LOADED_EMPLOYEES_LIST,
-    //                 payload: data.data
-    //             });
-    //         }
-    //     } catch (error) {
-    //         console.error('Error fetching Employers:', error);
-    //     }
-    // }
+    const getEmployees = async () => {
+        try {
+            const { status, data } = await Employees.getAll(
+                state.searchTerm ? `?search=${state.searchTerm}` : ''
+            );
+            if (status) {
+                dispatch({
+                    type: EmployeeActions.LOADED_EMPLOYEES_LIST,
+                    payload: data.data
+                });
+            }
+        } catch (error) {
+            console.error('Error fetching Employers:', error);
+        }
+    }
 
     const changeValue = (prop: string, data: any) => {
         dispatch({
@@ -141,7 +138,7 @@ const EmployeesPage = () => {
                                                 <tbody>
                                                     {temporal_list.map((employee: any) => (
                                                         <tr key={`employee-${employee.user_id}`}>
-                                                            <td>{employee.fullName}</td>
+                                                            <td>{employee.name}</td>
                                                             <td>{employee.email}</td>
                                                             <td>{employee.position}</td>
                                                             <td>{new Date(employee.hire_date).toLocaleDateString()}</td>

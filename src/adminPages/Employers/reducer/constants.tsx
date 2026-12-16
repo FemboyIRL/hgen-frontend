@@ -8,7 +8,7 @@ const initialState = {
     searchTerm: '',
     formData: {
         user_id: '',
-        fullName: '',
+        name: '',
         email: '',
         position: '',
         hire_date: new Date(),

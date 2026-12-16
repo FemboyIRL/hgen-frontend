@@ -158,7 +158,7 @@ const ViewReservationModal: React.FC<ViewReservationModalProps> = ({
                             <Row>
                                 <Col md={12}>
                                     <h5 className="my-2" style={{ color: "#333" }}>
-                                        {reservation.customer.fullName}
+                                        {reservation.customer.name}
                                     </h5>
                                     <div className="mt-3">
                                         <p className="my-2">
@@ -326,11 +326,11 @@ const ViewReservationModal: React.FC<ViewReservationModalProps> = ({
                                         color: "white",
                                         fontSize: "20px"
                                     }}>
-                                        {reservation.employee.fullName.charAt(0)}
+                                        {reservation.employee.name.charAt(0)}
                                     </div>
                                 </div>
                                 <p className="my-2 text-center">
-                                    <strong>{reservation.employee.fullName}</strong>
+                                    <strong>{reservation.employee.name}</strong>
                                 </p>
                                 <p className="my-1">
                                     <EnvelopeFill className="me-2" size={14} color="#667eea" />

@@ -3,5 +3,5 @@ export type Employee = {
     hire_date: Date;
     position: string;
     email: string;
-    fullName: string;
+    name: string;
 }

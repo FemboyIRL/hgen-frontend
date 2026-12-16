@@ -31,7 +31,7 @@ const CustomerSearchSection: React.FC<{
                             key={`customer-${customer.user_id}`}
                         >
                             <div>
-                                <div>{customer.fullName}</div>
+                                <div>{customer.name}</div>
                                 <small className="text-muted">{customer.email} | {customer.phone}</small>
                             </div>
                         </Dropdown.Item>
@@ -45,7 +45,7 @@ const CustomerSearchSection: React.FC<{
         {selectedCustomer && (
             <div className="mt-2 p-2 border rounded bg-light">
                 <strong>Cliente seleccionado:</strong>
-                <div>{selectedCustomer.fullName}</div>
+                <div>{selectedCustomer.name}</div>
                 <small className="text-muted">
                     {selectedCustomer.email} | {selectedCustomer.phone}
                 </small>

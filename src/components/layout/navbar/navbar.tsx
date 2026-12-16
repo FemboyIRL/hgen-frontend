@@ -31,7 +31,7 @@ const Navbar = () => {
 
             <header className={`headerPremium ${scrolled ? "scrolled" : ""}`}>
                 <div className="logo">
-                    <img src="/assets/images/logo.jpeg" alt="Hgen Suites Logo" />
+                    <img src="/assets/images/logo.png" alt="Hgen Suites Logo" />
                 </div>
                 <nav className="nav d-flex justify-content-center align-items-center">
                     <ul className="d-flex align-items-center mt-3 gap-5">

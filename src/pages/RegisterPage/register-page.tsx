@@ -27,12 +27,12 @@ const RegisterPage = () => {
         e.preventDefault();
         try {
 
-            const { email, password, fullName, phone } = state!.formData
+            const { email, password, name, phone } = state!.formData
 
             const body = {
                 email,
                 password,
-                fullName,
+                name,
                 phone
             }
 
@@ -124,8 +124,8 @@ const RegisterPage = () => {
                                         <FormGroup className="mb-3">
                                             <FormControl
                                                 type="text"
-                                                name="fullName"
-                                                value={state.formData.fullName}
+                                                name="name"
+                                                value={state.formData.name}
                                                 onChange={handleOnChangeInput}
                                                 className="form-control-lg bg-light fs-6"
                                                 placeholder="Nombre"

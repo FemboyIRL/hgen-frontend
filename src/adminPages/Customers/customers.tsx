@@ -5,14 +5,13 @@ import LoadingSpinnerContainer from "../../components/LoadingSpinner/loading-spi
 import '../module-styles.css'
 import { useEffect, useReducer } from "react";
 import { reducer, initialState, CustomerActions } from "./reducer/reducer"
-// import ApiConsumer from "../../services/api_consumer";
+import ApiConsumer from "../../services/api_consumer";
 import DeleteModal from "./modals/deleteCustomerModal/deleteModal";
 import { Customer } from "../../types/customer";
 import CreateClientModal from "./modals/createCustomerModal/userModal";
 import { FaSearch } from "react-icons/fa";
-import { dummyCustomers } from "../../pages/HomePage/dummy_data";
 
-// const Customers = new ApiConsumer({ url: "clients" })
+const Customers = new ApiConsumer({ url: "clients" })
 
 const CustomersPage = () => {
 
@@ -22,7 +21,7 @@ const CustomersPage = () => {
         const customerList = state.customers;
 
         const filteredList = customerList.filter((customer: Customer) =>
-            customer.fullName.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+            customer.name.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             customer.email.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
             customer.phone.includes(state.searchTerm)
         );
@@ -31,28 +30,28 @@ const CustomersPage = () => {
     };
 
     useEffect(() => {
-        // getCustomers();
+        getCustomers();
         dispatch({
             type: CustomerActions.LOADED_CUSTOMERS_LIST,
-            payload: dummyCustomers
+            payload: temporal_list
         })
     }, [state.loading]);
 
-    // const getCustomers = async () => {
-    //     try {
-    //         const { status, data } = await Customers.getAll(
-    //             state.searchTerm ? `?search=${state.searchTerm}` : ''
-    //         );
-    //         if (status) {
-    //             dispatch({
-    //                 type: CustomerActions.LOADED_CUSTOMERS_LIST,
-    //                 payload: data.data
-    //             });
-    //         }
-    //     } catch (error) {
-    //         console.error('Error fetching customers:', error);
-    //     }
-    // }
+    const getCustomers = async () => {
+        try {
+            const { status, data } = await Customers.getAll(
+                state.searchTerm ? `?search=${state.searchTerm}` : ''
+            );
+            if (status) {
+                dispatch({
+                    type: CustomerActions.LOADED_CUSTOMERS_LIST,
+                    payload: data.data
+                });
+            }
+        } catch (error) {
+            console.error('Error fetching customers:', error);
+        }
+    }
 
     const changeValue = (prop: string, data: any) => {
         dispatch({
@@ -140,7 +139,7 @@ const CustomersPage = () => {
                                                 <tbody>
                                                     {temporal_list.map((customer: any) => (
                                                         <tr key={`customer-${customer.id}`}>
-                                                            <td>{`${customer.fullName}`}</td>
+                                                            <td>{`${customer.name}`}</td>
                                                             <td>{customer.email}</td>
                                                             <td>{customer.phone}</td>
                                                             <td>

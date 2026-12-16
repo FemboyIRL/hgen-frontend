@@ -3,13 +3,14 @@ import { reducer, reservationsInitial, reservationsActions } from "./reducer/red
 import LoadingSpinnerContainer from "../../components/LoadingSpinner/loading-spinner";
 import { Room } from "../../types/room";
 import './reservations.css'
-import { dummyRooms } from "../HomePage/dummy_data";
 import { useLocation } from "react-router-dom";
 import ReservationForm from "./components/reservation_form/form";
 import HotelFooter from "../../components/layout/footer/footer";
 import PaymentModal from "./components/payment_modal/payment_modal";
+import ApiConsumer from "../../services/api_consumer";
 
-// const Rooms = new ApiConsumer({ url: 'rooms' })
+
+const Rooms = new ApiConsumer({ url: 'rooms' })
 
 const ReservePage = () => {
   const [state, dispatch] = useReducer(reducer, reservationsInitial);
@@ -27,44 +28,42 @@ const ReservePage = () => {
     }
   }, [])
 
+
   useEffect(() => {
-    dispatch({
-      type: reservationsActions.CHANGE_VALUE,
-      payload: {
-        prop: "rooms",
-        data: dummyRooms
-      }
-    })
-    // getAllRooms()
+    if (state.loading!) return;
+    getAllRooms()
+    changeValue("loading", false)
   }, [state.loading])
 
-  // const getAllRooms = async () => {
-  //   try {
-  //     const { status, data } = await Rooms.getAll()
-  //     if (status) {
-  //       const parsedData = data.data.map((room: any) => {
-  //         try {
-  //           return {
-  //             ...room,
-  //             images: JSON.parse(room.images),
-  //           };
-  //         } catch (error) {
-  //           console.error("Error al parsear las imágenes:", error);
-  //           return {
-  //             ...room,
-  //             images: [],
-  //           };
-  //         }
-  //       });
-  //       dispatch({
-  //         type: reservationsActions.LOADED_ROOMS_LIST,
-  //         payload: parsedData
-  //       })
-  //     }
-  //   } catch (e) {
-  //     console.log(e)
-  //   }
-  // }
+
+
+  const getAllRooms = async () => {
+    try {
+      const { status, data } = await Rooms.getAll()
+      if (status) {
+        const parsedData = data.data.map((room: any) => {
+          try {
+            return {
+              ...room,
+              images: JSON.parse(room.images),
+            };
+          } catch (error) {
+            console.error("Error al parsear las imágenes:", error);
+            return {
+              ...room,
+              images: [],
+            };
+          }
+        });
+        dispatch({
+          type: reservationsActions.LOADED_ROOMS_LIST,
+          payload: parsedData
+        })
+      }
+    } catch (e) {
+      console.log(e)
+    }
+  }
 
 
   const changeValueForm = (prop: string, data: any) => {

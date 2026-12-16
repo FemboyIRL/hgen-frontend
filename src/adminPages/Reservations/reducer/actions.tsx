@@ -1,10 +1,11 @@
-const ReservationsActions = {
+const reservationsActions = {
     CHANGE_VALUE: "CHANGE_VALUE",
     CHANGE_VALUE_FORM: "CHANGE_VALUE_FORM",
     RELOAD_LIST: "RELOAD_LIST",
     RESET_FORM: "RESET_FORM",
     CHANGE_ALL_VALUE_FORM: "CHANGE_ALL_VALUE_FORM",
     LOADED_RESERVATION_LIST: "LOADED_RESERVATION_LIST",
+    LOADED_ROOMS_LIST: "LOADED_ROOMS_LIST",
 }
 
-export default ReservationsActions
+export default reservationsActions

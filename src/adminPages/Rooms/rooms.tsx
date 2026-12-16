@@ -8,49 +8,46 @@ import './rooms.css'
 import CreateRoomModal from "./modals/roomModal/roomModal"
 import { Room } from "../../types/room"
 import DeleteRoomModal from "./modals/deleteModal/deleteModal"
-import { dummyRooms } from "../../pages/HomePage/dummy_data"
+import ApiConsumer from "../../services/api_consumer"
 
-// const Rooms = new ApiConsumer({ url: 'rooms/' })
+const Rooms = new ApiConsumer({ url: 'rooms/' })
 
 const RoomsPage = () => {
     const [state, dispatch] = useReducer(reducer, initialState)
 
 
     useEffect(() => {
-        // getRooms()
-        dispatch({
-            type: roomsActions.LOADED_ROOMS_LIST,
-            payload: dummyRooms
-        })
+        getRooms()
+
     }, [state.loading])
 
-    // const getRooms = async () => {
-    //     try {
-    //         const { status, data } = await Rooms.getAll()
-    //         if (status) {
-    //             const parsedData = data.data.map((room: any) => {
-    //                 try {
-    //                     return {
-    //                         ...room,
-    //                         images: JSON.parse(room.images),
-    //                     };
-    //                 } catch (error) {
-    //                     console.error("Error al parsear las imágenes:", error);
-    //                     return {
-    //                         ...room,
-    //                         images: [],
-    //                     };
-    //                 }
-    //             });
-    //             dispatch({
-    //                 type: roomsActions.LOADED_ROOMS_LIST,
-    //                 payload: parsedData
-    //             })
-    //         }
-    //     } catch (e) {
-    //         console.log(e)
-    //     }
-    // }
+    const getRooms = async () => {
+        try {
+            const { status, data } = await Rooms.getAll()
+            if (status) {
+                const parsedData = data.data.map((room: any) => {
+                    try {
+                        return {
+                            ...room,
+                            images: JSON.parse(room.images),
+                        };
+                    } catch (error) {
+                        console.error("Error al parsear las imágenes:", error);
+                        return {
+                            ...room,
+                            images: [],
+                        };
+                    }
+                });
+                dispatch({
+                    type: roomsActions.LOADED_ROOMS_LIST,
+                    payload: parsedData
+                })
+            }
+        } catch (e) {
+            console.log(e)
+        }
+    }
 
     const changeValue = (prop: string, data: any) => {
         dispatch({

@@ -35,18 +35,18 @@ export const AdminRoutes = () => {
             title: "Reservaciones",
             icon: <CalendarCheck size={30} />,
         },
-        {
-            path: "menu",
-            element: <MenuItemsPage />,
-            title: "Menú",
-            icon: <List size={30} />,
-        },
-        {
-            path: "orders",
-            element: <OrderPage />,
-            title: "Órdenes",
-            icon: <ClipboardCheck size={30} />,
-        },
+        // {
+        //     path: "menu",
+        //     element: <MenuItemsPage />,
+        //     title: "Menú",
+        //     icon: <List size={30} />,
+        // },
+        // {
+        //     path: "orders",
+        //     element: <OrderPage />,
+        //     title: "Órdenes",
+        //     icon: <ClipboardCheck size={30} />,
+        // },
         {
             path: "offers",
             element: <OffersPage />,
